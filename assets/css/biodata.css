@@ -1,0 +1,42 @@
+/* Bio-data document styles – written to work in both browsers and Dompdf (no flex/grid/variables) */
+.paper-wrap{padding:1.2rem;overflow-x:auto}
+.bio{width:100%;max-width:820px;margin:0 auto;padding:36px 40px;box-sizing:border-box;line-height:1.5;background:#fff;box-shadow:0 10px 40px rgba(23,32,51,.15);min-height:600px}
+.bio.is-pdf{max-width:none;padding:0;box-shadow:none;min-height:0}
+.bio h1{margin:0 0 4px;font-size:2em;line-height:1.15}
+.bio h2{margin:0 0 8px;font-size:1.12em;text-transform:uppercase;letter-spacing:.06em;padding-bottom:3px}
+.bio p{margin:0 0 6px}.bio .sec{margin-bottom:16px;page-break-inside:auto}.bio .sub{opacity:.85;font-size:.95em}.bio .sm{font-size:.88em;margin-bottom:4px}
+.bio img.photo{width:110px;height:130px;object-fit:cover;border:3px solid #fff;display:block}
+.bio table{border-collapse:collapse;width:100%}.bio .kv td{padding:2px 6px 2px 0;vertical-align:top}.bio .kv td.k{width:28%;font-weight:bold}
+.bio .grid th,.bio .grid td{border:1px solid #cfd5e4;padding:5px 7px;font-size:.92em;text-align:left;vertical-align:top}.bio .grid th{background:rgba(0,0,0,.05)}
+.bio .item{margin-bottom:8px;page-break-inside:avoid}.bio .item .t{font-weight:bold}.bio .m{font-size:.9em;opacity:.85}
+.bio .skills td{padding:2px 0;vertical-align:middle}.bio .skills td.sn{width:48%}.bio .bar{height:7px;background:rgba(0,0,0,.12);width:100%}.bio .bar .fill{height:7px;background:#5B5FEF}
+.bio .chip{display:inline-block;border:1px solid rgba(0,0,0,.25);padding:2px 9px;margin:0 4px 5px 0;font-size:.9em}
+/* heading styles */
+.bio.hs-bold h2{font-weight:bold}
+.bio.hs-underlined h2{font-weight:normal;border-bottom:2px solid currentColor}
+.bio.hs-colored h2{font-weight:bold}
+/* 1. classic */
+.tpl-classic .head{text-align:center;margin-bottom:16px;border-bottom:3px double #1F2937;padding-bottom:12px}.tpl-classic .head img.photo{margin:0 auto 8px;border:1px solid #1F2937}
+.tpl-classic.hs-colored h2{color:#1F2937}.tpl-classic h2{border-bottom:1px solid #9ca3af}
+/* 2. minimal */
+.tpl-minimal .head{margin-bottom:14px;border-bottom:1px solid #d9dce8;padding-bottom:12px}.tpl-minimal .head td.pc{width:120px;text-align:right}.tpl-minimal .head img.photo{margin-left:auto;border-radius:8px;border:0}
+.tpl-minimal h1{font-weight:300;letter-spacing:-.02em}.tpl-minimal h2{font-size:.85em;letter-spacing:.14em;color:#64748B}.tpl-minimal.hs-colored h2{color:#5B5FEF}
+/* 3. corporate */
+.tpl-corporate{padding:0!important}.tpl-corporate .head{background:#1F2A44;color:#fff;padding:24px 34px}.tpl-corporate .head td.pc{width:120px;text-align:right}.tpl-corporate .head img.photo{margin-left:auto;border:3px solid #C9A227}
+.tpl-corporate .head h1{color:#fff;font-family:inherit}.tpl-corporate .body{padding:22px 34px;border-bottom:6px solid #C9A227}
+.tpl-corporate h2{border-left:5px solid #C9A227;padding-left:9px;border-bottom:1px solid #cbd2e1;background:rgba(31,42,68,.05);padding-top:3px}.tpl-corporate.hs-colored h2{color:#1F2A44}
+.tpl-corporate.is-pdf .head{padding:22px 28px}.tpl-corporate.is-pdf .body{padding:18px 0}
+/* 4. creative */
+.tpl-creative{padding:0!important}.tpl-creative .cols{height:100%}.tpl-creative td.side{width:32%;background:#5B5FEF;color:#fff;padding:26px 18px;vertical-align:top;text-align:left}
+.tpl-creative td.side h1{color:#fff;font-size:1.5em;margin:10px 0 8px}.tpl-creative td.side img.photo{margin:0 auto;border-radius:50%;width:110px;height:110px;border:4px solid #fff}
+.tpl-creative td.side h2{color:#fff;border-bottom:1px solid rgba(255,255,255,.5);font-size:.9em}.tpl-creative td.side .bar{background:rgba(255,255,255,.3)}.tpl-creative td.side .bar .fill{background:#fff}.tpl-creative td.side .chip{border-color:rgba(255,255,255,.6)}
+.tpl-creative td.main{padding:26px 24px;vertical-align:top}.tpl-creative.hs-colored td.main h2{color:#5B5FEF}.tpl-creative td.main h2{border-bottom:2px solid #5B5FEF}
+.tpl-creative.is-pdf td.side{padding:22px 14px;height:960px}.tpl-creative.is-pdf td.main{padding:22px 18px}
+@media(max-width:640px){.bio{padding:20px 16px}.tpl-creative td.side{width:36%;padding:16px 10px}}
+@media print{
+ html,body{background:#fff!important}
+ body *{visibility:hidden}
+ #bioDoc,#bioDoc *{visibility:visible}
+ #bioDoc{position:absolute;left:0;top:0;width:100%;max-width:none;margin:0;box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .sidebar,.topbar,.toast-wrap,#pageLoader{display:none!important}.app-main{margin:0!important}
+}
